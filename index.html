@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visnu Muthuraman — Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: #F7F4EC; }
+  a { color: #2F6F62; text-decoration: none; }
+  a:hover { color: #1F4D43; }
+  .btn-primary { background: #16181C; color: #F7F4EC; }
+  .btn-primary:hover { background: #2a2d33; }
+  .pill { border: 1.5px solid #16181C33; }
+  @media (max-width: 860px) {
+    .proj-row { flex-direction: column !important; }
+  }
+</style>
+</head>
+<body>
+
+<div style="width:100%; max-width:1180px; margin:0 auto; padding:0 32px 96px; box-sizing:border-box; display:flex; flex-direction:column; gap:40px; color:#16181C;">
+
+  <!-- NAV -->
+  <nav style="display:flex; align-items:center; justify-content:flex-end; padding:28px 0 12px;">
+    <div style="display:flex; align-items:center; gap:28px;">
+      <a href="#hero" style="font-size:14px; font-weight:600; color:#2F6F62;">Home</a>
+      <a href="#build" style="font-size:14px; font-weight:600; color:#16181C99;">About</a>
+      <a href="#projects" style="font-size:14px; font-weight:600; color:#16181C99;">Projects</a>
+      <a href="#experience" style="font-size:14px; font-weight:600; color:#16181C99;">Experience</a>
+      <a href="https://github.com/Visnu2406" style="font-size:14px; font-weight:600; color:#16181C99;">GitHub</a>
+      <a href="https://www.linkedin.com/in/visnu-muthuraman-1a9275292/" class="btn-primary pill" style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">Let's connect <span>&#8599;</span></a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="display:flex; flex-direction:column; gap:14px; padding:24px 0 16px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F62;">COMPUTER ENGINEERING &middot; NC STATE UNIVERSITY</div>
+    <h1 style="margin:0; font-size:56px; line-height:1.08; font-weight:800; color:#16181C;">Hi, I'm <span style="color:#D97757;">Visnu Muthuraman.</span></h1>
+    <div style="font-size:22px; font-weight:700; color:#2F6F62;">Firmware &amp; Chip Design Engineer</div>
+    <p style="margin:6px 0 0; font-size:15px; line-height:1.65; color:#16181C99; max-width:640px;">I'm a computer engineering student building across the stack — embedded firmware, RTL and digital design, and ASIC/chip design. I bring experience from production firmware internships, a tapeout team, and hands-on university projects, and I enjoy turning hard hardware/software problems into things that actually run on silicon.</p>
+    <div style="display:flex; gap:14px; margin-top:10px; align-items:center;">
+      <a href="https://www.linkedin.com/in/visnu-muthuraman-1a9275292/" class="btn-primary" style="font-size:14px; font-weight:700; padding:13px 24px; border-radius:10px;">View LinkedIn &#8599;</a>
+      <a href="#build" style="font-size:14px; font-weight:700; color:#16181C; border-bottom:2px solid #D97757; padding-bottom:2px;">More about me &rarr;</a>
+    </div>
+  </section>
+
+  <!-- WHAT I BUILD -->
+  <section id="build" style="background:#FFFEFA; border:1px solid #16181C14; border-left:4px solid #2F6F62; border-radius:14px; padding:40px 44px; box-shadow:6px 6px 0 #D9775622; display:flex; flex-direction:column; gap:18px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I BUILD</div>
+    <h2 style="margin:0; font-size:28px; font-weight:800; line-height:1.25; color:#16181C;">Embedded systems, RTL, and the chips underneath them.</h2>
+    <p style="margin:0; font-size:15px; line-height:1.65; color:#16181C99; max-width:720px; border-top:1px solid #16181C14; padding-top:16px;">I work across the boundary between hardware and software — from register-level firmware and RTOS peripheral drivers to fixed-point RTL blocks and full processor datapaths. I like projects where the pieces have to work together on real hardware, not just in a schematic or a simulation.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Embedded firmware</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">RTL / Digital design</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">ASIC tapeout</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">RTOS &amp; device trees</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Hardware debugging</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Computer architecture</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; border-top:1px solid #16181C14; padding-top:16px;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">LANGUAGES</div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C; background:#2F6F620D;">C / C++</span>
+        <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C; background:#2F6F620D;">Verilog</span>
+        <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C; background:#2F6F620D;">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="projects" style="display:flex; flex-direction:column; gap:22px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">SELECTED WORK</div>
+        <h2 style="margin:0; font-size:28px; font-weight:800; color:#16181C;">Featured projects</h2>
+      </div>
+      <a href="#experience" class="btn-primary" style="font-size:13px; font-weight:700; padding:11px 18px; border-radius:10px;">See experience &rarr;</a>
+    </div>
+
+    <div style="display:flex; gap:22px;" class="proj-row">
+      <div style="flex:1 1 50%; min-width:0; background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:6px 6px 0 #D9775622;">
+        <div style="padding:26px 28px; display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.05em; color:#16181C66;">EMBEDDED SYSTEMS &middot; C</div>
+          <div style="font-size:17px; font-weight:800; color:#16181C;">STM32 Bare-Metal Robot Controller</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">Register-level (no HAL) peripheral work on a NUCLEO-F446RE, starting with a from-scratch UART polling driver &mdash; interrupt-driven UART, PWM/SPI/I2C/CAN next &mdash; building toward a robot controller board.</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px;">
+            <div style="font-size:11px; font-weight:700; color:#16181C66;">DEC 2026 &ndash; PRESENT</div>
+            <a href="./projects.html" style="font-size:12.5px; font-weight:700; color:#2F6F62;">Check out our projects &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div style="flex:1 1 50%; min-width:0; background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:6px 6px 0 #D9775622;">
+        <div style="padding:26px 28px; display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.05em; color:#16181C66;">COMPUTER ARCHITECTURE &middot; C++</div>
+          <div style="font-size:17px; font-weight:800; color:#16181C;">Cache &amp; Memory Hierarchy Simulator</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">A cache and memory hierarchy simulator exploring replacement policies and performance; prefetching and stream buffers are still to come.</p>
+          <div style="font-size:11px; font-weight:700; color:#16181C66; margin-top:4px;">SEP 2026 &ndash; OCT 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL EXPERIENCE -->
+  <section id="experience" style="background:#FFFEFA; border:1px solid #16181C14; border-left:4px solid #D97757; border-radius:14px; padding:40px 44px; box-shadow:6px 6px 0 #2F6F6222; display:flex; flex-direction:column; gap:20px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#D9775699;">PROFESSIONAL EXPERIENCE</div>
+    <h2 style="margin:0; font-size:28px; font-weight:800; color:#16181C;">Engineering that reaches the real hardware.</h2>
+
+    <div style="display:flex; flex-direction:column; gap:0; border-top:1px solid #16181C14;">
+      <div style="display:flex; gap:24px; padding:18px 0; border-bottom:1px solid #16181C14;">
+        <div style="flex:0 0 160px; font-size:11px; font-weight:700; color:#16181C66;">MAY 2026 &ndash; AUGUST 2026</div>
+        <div style="flex:1 1 auto; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:15px; font-weight:800; color:#16181C;">Firmware Engineer Intern &mdash; Device Solutions Inc.</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">Implemented OTA firmware updates over Matter/Thread on Nordic nRF boards running Zephyr RTOS, using device tree overlays for OTA image slots.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:24px; padding:18px 0; border-bottom:1px solid #16181C14;">
+        <div style="flex:0 0 160px; font-size:11px; font-weight:700; color:#16181C66;">SEP 2025 &ndash; PRESENT</div>
+        <div style="flex:1 1 auto; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:15px; font-weight:800; color:#16181C;">RTL Engineer &mdash; Silicon Den Tapeout Club</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">Raytracing accelerator team: wrote a fixed-point multiplier and dot-product unit, contributing to a successful tapeout.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:24px; padding:18px 0; border-bottom:1px solid #16181C14;">
+        <div style="flex:0 0 160px; font-size:11px; font-weight:700; color:#16181C66;">STARTING SPRING 2026</div>
+        <div style="flex:1 1 auto; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:15px; font-weight:800; color:#16181C;">Incoming Member &mdash; Function-Oriented Robot Geometry and Engineering Lab (FORGE), NC State ECE</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">Robot hardware and design, led by Prof. Wei-Hsi Chen.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:24px; padding:18px 0;">
+        <div style="flex:0 0 160px; font-size:11px; font-weight:700; color:#16181C66;">STARTING SPRING 2026</div>
+        <div style="flex:1 1 auto; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:15px; font-weight:800; color:#16181C;">Incoming Member &mdash; Physical AI, Robotics, and Intelligent Systems Lab (PARIS), NC State</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.6; color:#16181C99;">Robotics and intelligent systems research, led by Dr. Zhiyu Huang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="display:flex; align-items:center; justify-content:space-between; padding-top:20px; border-top:1px solid #16181C1A;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; color:#16181C66;">Engineering across firmware, RTL, and silicon.</div>
+    </div>
+    <div style="display:flex; gap:20px; align-items:center;">
+      <a href="https://github.com/Visnu2406" style="font-size:13px; font-weight:600; color:#2F6F62;">GitHub &#8599;</a>
+      <a href="https://www.linkedin.com/in/visnu-muthuraman-1a9275292/" style="font-size:13px; font-weight:600; color:#2F6F62;">LinkedIn &#8599;</a>
+      <a href="mailto:visnupranav@gmail.com" style="font-size:13px; font-weight:600; color:#2F6F62;">Email</a>
+      <div style="font-size:12px; color:#16181C66;">&copy; 2026 Visnu Muthuraman</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

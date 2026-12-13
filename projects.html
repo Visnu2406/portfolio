@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32 Robot Controller — Project Progress</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: #F7F4EC; }
+  a { color: #2F6F62; text-decoration: none; }
+  a:hover { color: #1F4D43; }
+  .btn-primary { background: #16181C; color: #F7F4EC; }
+  .btn-primary:hover { background: #2a2d33; }
+  .pill { border: 1.5px solid #16181C33; }
+  .pill-na { border: 1.5px solid #16181C1F; color: #16181C66; }
+  code, pre { font-family: 'SF Mono', 'JetBrains Mono', Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<div style="width:100%; max-width:900px; margin:0 auto; padding:0 32px 96px; box-sizing:border-box; display:flex; flex-direction:column; gap:36px; color:#16181C;">
+
+  <!-- NAV -->
+  <nav style="display:flex; align-items:center; justify-content:space-between; padding:28px 0 12px;">
+    <a href="./index.html" style="font-size:14px; font-weight:700; color:#16181C; display:flex; align-items:center; gap:6px;">&larr; Back to portfolio</a>
+    <a href="https://github.com/Visnu2406" class="btn-primary pill" style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">GitHub <span>&#8599;</span></a>
+  </nav>
+
+  <!-- HERO -->
+  <section style="display:flex; flex-direction:column; gap:12px; padding:8px 0 8px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F62;">STM32 BARE-METAL ROBOT CONTROLLER &middot; EMBEDDED SYSTEMS</div>
+    <h1 style="margin:0; font-size:40px; line-height:1.15; font-weight:800; color:#16181C;">Project progress, peripheral by peripheral.</h1>
+    <p style="margin:6px 0 0; font-size:15px; line-height:1.65; color:#16181C99; max-width:720px;">A register-level peripheral refresher on the NUCLEO-F446RE (STM32F446RE) &mdash; no HAL, no vendor libraries &mdash; building toward a full robot controller. Each stage gets its own section below as it's finished, with UART split into its own polling and interrupt-driven builds.</p>
+  </section>
+
+  <!-- UART POLLING — DONE -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-left:4px solid #2F6F62; border-radius:14px; padding:36px 40px; box-shadow:6px 6px 0 #2F6F6222; display:flex; flex-direction:column; gap:16px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">UART &middot; POLLING &middot; COMPLETE</div>
+      <span class="pill" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; color:#2F6F62;">DONE</span>
+    </div>
+    <h2 style="margin:0; font-size:22px; font-weight:800; color:#16181C;">UART polling driver, built register-by-register.</h2>
+    <p style="margin:0; font-size:14.5px; line-height:1.65; color:#16181C99; max-width:680px;">A from-scratch, blocking UART driver written directly against the reference manual &mdash; no HAL, no vendor libraries. Transmit and receive are both done by polling the USART status register directly: write a byte, wait for the right flag, read a byte, wait for the right flag, with no interrupts involved anywhere in this stage.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Embedded C</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Register-level USART config</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Blocking polled TX/RX</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">No HAL</span>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:14px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED</div>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">The objective going in was to actually understand bare-metal &mdash; no abstraction between me and the chip, just the STM32F446 reference manual and a register map. The first real hurdle was just learning how to read it: finding the right peripheral chapter, matching a register name in the manual to its actual memory address, and realizing every single bit in a register has its own job and its own reset value I had to account for.</p>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">The part that took the longest to click was the clock tree. The RCC (Reset and Clock Control) is basically the chip's power/breaker box: every peripheral is wired to it, and none of them get power or a working clock unless RCC flips their specific switch on first. So before I could touch USART2 at all, I had to find its exact switch &mdash; one specific bit, in one specific RCC register &mdash; and flip it on. Miss it, or flip the wrong bit, and the peripheral just silently does nothing, with no error to point me at the problem. Same story with the GPIO pins: I had to put them in alternate-function mode and then dig through a separate table to find which specific AF number routed that pin to USART2 instead of some other peripheral.</p>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">Once the clocks and pins were right, the UART-specific registers had their own learning curve. Computing the baud rate meant understanding how the peripheral clock, the oversampling mode, and the BRR register's mantissa/fraction split all fit together &mdash; one wrong value there and the UART runs, just at the wrong speed, which looks like garbage characters instead of an obvious failure.</p>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">And for the polling loop itself, I kept mixing up the two status flags that matter here: TXE (the data register is empty and ready to accept the next byte) versus TC (the entire frame, stop bit included, has actually finished shifting out the wire). Polling the wrong one either sends garbage or hangs waiting on a flag that was never going to set on its own.</p>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">I also had to understand why every register access uses a <code>volatile</code> pointer. Normally, if my code checks the same variable over and over in a loop and nothing in that code ever changes it, the compiler assumes it's never going to change, so it just reads it once and reuses that same answer forever &mdash; that's usually a safe speed-up. But a hardware register isn't a normal variable: the chip itself can flip its value at any moment, with no line of my code doing it. <code>volatile</code> is just me telling the compiler "don't assume, go check the real value every single time" &mdash; otherwise my polling loop would check it once, get stuck on that one answer, and either spin forever or not actually wait at all.</p>
+    </div>
+
+    <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#D9775699;">HOW IT WAS BUILT</div>
+      <p style="margin:8px 0 0; font-size:14px; line-height:1.65; color:#16181C99; max-width:680px;">Set up as its own STM32CubeIDE project (the IDE generates the startup code, linker script, and Makefile), kept in its own self-contained folder separate from the interrupt-driven version and every other peripheral. The actual driver work is all hand-written in main.c &mdash; configuring and polling the USART registers directly by address, rather than going through CubeIDE's HAL functions or CMSIS's struct-based register definitions.</p>
+    </div>
+
+    <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
+      <a href="https://github.com/Visnu2406/STM32_BareMetal_Robot_Controller" class="btn-primary pill" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">View source on GitHub <span>&#8599;</span></a>
+    </div>
+  </section>
+
+  <!-- UART INTERRUPT — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">UART &middot; INTERRUPT-DRIVEN</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <!-- PWM — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">PWM</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <!-- SPI — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">SPI</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <!-- I2C — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">I2C</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <!-- CAN — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">CAN</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <!-- FINAL ASSEMBLY — N/A -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-radius:14px; padding:28px 36px; box-shadow:4px 4px 0 #16181C0D; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#16181C66;">FINAL ASSEMBLY</div>
+      <div style="font-size:16px; font-weight:800; color:#16181C99;">Not started yet</div>
+    </div>
+    <span class="pill pill-na" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px;">N/A</span>
+  </section>
+
+  <footer style="display:flex; align-items:center; justify-content:space-between; padding-top:20px; border-top:1px solid #16181C1A;">
+    <div style="font-size:12px; color:#16181C66;">STM32 Bare-Metal Robot Controller &mdash; updated as each peripheral is finished.</div>
+    <a href="./index.html" style="font-size:13px; font-weight:600; color:#2F6F62;">&larr; Back to portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>
