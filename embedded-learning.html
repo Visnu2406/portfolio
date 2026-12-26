@@ -44,6 +44,12 @@
       <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Register-level RCC/GPIO config</span>
       <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">No HAL</span>
     </div>
+    <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED: MCO1 VS. ACTUALLY ENABLING HSI</div>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">Something I had to get straight: selecting HSI as the MCO1 output and <em>enabling</em> HSI are two completely different things. <strong>HSION</strong> (a bit in the RCC_CR register) is the literal on/off switch for the HSI oscillator circuit itself &mdash; the thing that actually generates the 16&nbsp;MHz signal inside the chip. <strong>MCO1</strong> doesn't generate anything; it's just a multiplexer that picks an already-running clock and routes it out to pin PA8 so it can be seen externally &mdash; like a security-camera selector switch: flipping it to "Camera 3" doesn't turn Camera 3 on, it just decides which already-recording feed shows on the monitor.</p>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">My code never touches HSION directly, and it still works, because HSI is already enabled by default the moment the chip powers on or resets &mdash; it's the fallback clock the chip boots up on automatically. All my MCO1 bits do is say "show me whatever HSI is doing." The one case I'd actually need to flip HSION myself: if HSI had been previously switched off (say, after switching to HSE or a PLL to save power) &mdash; then MCO1 would just be routing a dead signal, and I'd see a flat line instead of a clock.</p>
+    </div>
+
     <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
       <a href="https://github.com/Visnu2406/Embedded_Driver_Development_Learning/tree/main/HSI_Clock_Measurement" class="btn-primary pill" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">View source on GitHub <span>&#8599;</span></a>
     </div>
