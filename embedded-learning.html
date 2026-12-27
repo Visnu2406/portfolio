@@ -50,6 +50,13 @@
       <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">My code never touches HSION directly, and it still works, because HSI is already enabled by default the moment the chip powers on or resets &mdash; it's the fallback clock the chip boots up on automatically. All my MCO1 bits do is say "show me whatever HSI is doing." The one case I'd actually need to flip HSION myself: if HSI had been previously switched off (say, after switching to HSE or a PLL to save power) &mdash; then MCO1 would just be routing a dead signal, and I'd see a flat line instead of a clock.</p>
     </div>
 
+    <div style="border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <figure style="margin:0; max-width:500px; display:flex; flex-direction:column; gap:8px;">
+        <img src="./images/hsi_waveforms_capture.jpg" alt="HSI clock captured on PA8 via logic analyzer, measured at ~16.58 MHz" style="width:100%; border-radius:10px; border:1px solid #16181C14;">
+        <figcaption style="font-size:12px; color:#16181C77;">Captured on PA8: a clean, steady ~16.58&nbsp;MHz &mdash; within HSI's typical tolerance of its nominal 16&nbsp;MHz.</figcaption>
+      </figure>
+    </div>
+
     <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
       <a href="https://github.com/Visnu2406/Embedded_Driver_Development_Learning/tree/main/HSI_Clock_Measurement" class="btn-primary pill" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">View source on GitHub <span>&#8599;</span></a>
     </div>
@@ -70,7 +77,7 @@
     </div>
     <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
       <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED: THE HSERDY WAIT LOOP</div>
-      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px; font-family:monospace;">while(!(*pRccCr &amp; (1 &lt;&lt; 17)));</p>
+      <pre style="margin:0; max-width:700px; background:#16181C0D; border:1px solid #16181C1A; border-radius:8px; padding:12px 16px; overflow-x:auto;"><code style="font-family:'SF Mono', Consolas, monospace; font-size:13px; color:#16181C;">while(!(*pRccCr &amp; (1 &lt;&lt; 17)));</code></pre>
       <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">Bit 17 (<strong>HSERDY</strong>) is a <strong>read-only status flag</strong> &mdash; the code never writes to it. The hardware itself flips it to 1 once HSE is stable, completely on its own. This loop just keeps re-reading that bit as fast as the CPU can, until the hardware finally sets it, then moves on to switching SYSCLK over to HSE. It has to sit <em>after</em> turning HSE on and <em>before</em> the switch to HSE, since the flag only becomes true once HSE is actually running.</p>
     </div>
     <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
