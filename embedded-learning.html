@@ -73,6 +73,17 @@
       <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">My first measurement attempt spanned only a single clock cycle and read back a noisy ~7.7&nbsp;MHz instead of a clean 8&nbsp;MHz. That wasn't the clock itself being inconsistent &mdash; a crystal-derived signal like this one is stable to within parts-per-million, nothing like HSI's internal RC-oscillator tolerance. The real cause was <strong>quantization error</strong>: at a 100&nbsp;MHz sample rate, each sample is 10&nbsp;ns apart, so a cursor can only land on one of those ticks &mdash; a big percentage error over one ~125&nbsp;ns period. Spreading the same fixed ±10&nbsp;ns placement error across many more cycles shrinks it to a tiny fraction of the total span, which is exactly why measuring across 2 cycles (cycle count &divide; &Delta;X) landed on an exact 8&nbsp;MHz.</p>
     </div>
 
+    <div style="display:flex; flex-wrap:wrap; gap:16px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <figure style="margin:0; flex:1 1 280px; display:flex; flex-direction:column; gap:8px;">
+        <img src="./images/hse_waveforms_capture.jpg" alt="HSE clock on PA8, measured at exactly 8 MHz across 2 cycles" style="width:100%; border-radius:10px; border:1px solid #16181C14;">
+        <figcaption style="font-size:12px; color:#16181C77;">Without prescaler: 2 cycles &divide; &Delta;X &mdash; exact 8&nbsp;MHz.</figcaption>
+      </figure>
+      <figure style="margin:0; flex:1 1 280px; display:flex; flex-direction:column; gap:8px;">
+        <img src="./images/hse_waveforms_capture_prescaler_div4.jpg" alt="HSE clock on PA8 with MCO1PRE divide-by-4 prescaler enabled, measured at 2 MHz" style="width:100%; border-radius:10px; border:1px solid #16181C14;">
+        <figcaption style="font-size:12px; color:#16181C77;">With MCO1PRE divide-by-4 enabled: 2&nbsp;MHz, confirming the prescaler works.</figcaption>
+      </figure>
+    </div>
+
     <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
       <a href="https://github.com/Visnu2406/Embedded_Driver_Development_Learning/tree/main/HSE_Clock_Measurement" class="btn-primary pill" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">View source on GitHub <span>&#8599;</span></a>
     </div>
