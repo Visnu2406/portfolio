@@ -55,6 +55,29 @@
     </div>
   </section>
 
+  <!-- HSE CLOCK MEASUREMENT — DONE -->
+  <section style="background:#FFFEFA; border:1px solid #16181C14; border-left:4px solid #2F6F62; border-radius:14px; padding:36px 40px; box-shadow:6px 6px 0 #2F6F6222; display:flex; flex-direction:column; gap:16px;">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">HSE CLOCK MEASUREMENT &middot; COMPLETE</div>
+      <span class="pill" style="font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; color:#2F6F62;">DONE</span>
+    </div>
+    <h2 style="margin:0; font-size:22px; font-weight:800; color:#16181C;">Measuring the HSE clock &mdash; and the Nucleo's no-crystal wrinkle.</h2>
+    <p style="margin:0; font-size:14.5px; line-height:1.65; color:#16181C99; max-width:680px;">Follow-up to the HSI exercise, this time with <strong>HSE</strong> (High-Speed External clock) as the SYSCLK source. The NUCLEO-F446RE has no onboard crystal, so the board's separate ST-LINK chip feeds a fixed 8&nbsp;MHz signal straight into OSC_IN &mdash; which means the code has to configure <strong>HSE bypass mode</strong> rather than a normal crystal setup. Routed the result out on PA8 via MCO1 again, and also tested the MCO1 prescaler (divide-by-4, confirmed a clean 2&nbsp;MHz) before leaving it disabled in the final version.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Embedded C</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">Register-level RCC/GPIO config</span>
+      <span class="pill" style="font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px; color:#16181C;">No HAL</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED: QUANTIZATION ERROR IN CURSOR MEASUREMENTS</div>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">My first measurement attempt spanned only a single clock cycle and read back a noisy ~7.7&nbsp;MHz instead of a clean 8&nbsp;MHz. That wasn't the clock itself being inconsistent &mdash; a crystal-derived signal like this one is stable to within parts-per-million, nothing like HSI's internal RC-oscillator tolerance. The real cause was <strong>quantization error</strong>: at a 100&nbsp;MHz sample rate, each sample is 10&nbsp;ns apart, so a cursor can only land on one of those ticks &mdash; a big percentage error over one ~125&nbsp;ns period. Spreading the same fixed ±10&nbsp;ns placement error across many more cycles shrinks it to a tiny fraction of the total span, which is exactly why measuring across 2 cycles (cycle count &divide; &Delta;X) landed on an exact 8&nbsp;MHz.</p>
+    </div>
+
+    <div style="border-top:1px solid #16181C14; padding-top:16px; margin-top:4px;">
+      <a href="https://github.com/Visnu2406/Embedded_Driver_Development_Learning/tree/main/HSE_Clock_Measurement" class="btn-primary pill" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px;">View source on GitHub <span>&#8599;</span></a>
+    </div>
+  </section>
+
   <footer style="display:flex; align-items:center; justify-content:space-between; padding-top:20px; border-top:1px solid #16181C1A;">
     <div style="font-size:12px; color:#16181C66;">Embedded Driver Development Learning &mdash; updated as each exercise is finished.</div>
     <a href="./index.html" style="font-size:13px; font-weight:600; color:#2F6F62;">&larr; Back to portfolio</a>
