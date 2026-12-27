@@ -84,6 +84,10 @@
       <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED: MEASURE ACROSS MORE CYCLES FOR A CLEANER READING</div>
       <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;">My first attempt measured across just 1 cycle and got a noisy ~7.7&nbsp;MHz instead of a clean 8&nbsp;MHz. The clock itself wasn't the problem &mdash; placing the cursor isn't perfectly precise, and over a single short cycle that small placement error is a big chunk of the total. Spreading the same measurement across more cycles (I used 2) makes that same small error a much smaller fraction of the total, so the reading comes out far more accurate.</p>
     </div>
+    <div style="display:flex; flex-direction:column; gap:12px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:#2F6F6299;">WHAT I LEARNED: HSEBYP HAS TO BE SET BEFORE HSEON</div>
+      <p style="margin:0; font-size:14px; line-height:1.7; color:#16181C99; max-width:700px;"><strong>HSEBYP</strong> can only be changed while HSE is off. Once <strong>HSEON</strong> turns HSE on, the chip locks HSEBYP and won't let you change it anymore. So the order isn't optional &mdash; it has to be: set HSEBYP first, then turn on HSEON second. Doing it the other way around just gets silently ignored by the hardware.</p>
+    </div>
 
     <div style="display:flex; flex-wrap:wrap; gap:16px; border-top:1px solid #16181C14; padding-top:20px; margin-top:4px;">
       <figure style="margin:0; flex:1 1 280px; display:flex; flex-direction:column; gap:8px;">
